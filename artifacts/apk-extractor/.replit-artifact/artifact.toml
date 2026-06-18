@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "APK Extractor"
+version = "1.0.0"
+id = "artifacts/apk-extractor"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 23472
+
+[services.development]
+run = "pnpm --filter @workspace/apk-extractor run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/apk-extractor", "run", "build" ]
+publicDir = "artifacts/apk-extractor/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "23472"
+BASE_PATH = "/"
